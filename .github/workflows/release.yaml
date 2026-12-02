@@ -146,26 +146,26 @@ jobs:
   # 6. Sync-back (somente main): leva a tag estável de volta para
   #    staging e develop, para a numeração seguir correta.
   # ---------------------------------------------------------------
-  sync-back:
-    needs: release
-    if: github.ref_name == 'main' && needs.release.outputs.published == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-          token: ${{ secrets.SYNC_TOKEN }}
+  # sync-back:
+  #   needs: release
+  #   if: github.ref_name == 'main' && needs.release.outputs.published == 'true'
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 10
+  #   permissions:
+  #     contents: read
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #       with:
+  #         fetch-depth: 0
+  #         token: ${{ secrets.SYNC_TOKEN }}
 
-      - name: Mesclar main em staging e develop
-        run: |
-          set -euo pipefail
-          git config user.name  "release-bot"
-          git config user.email "release-bot@users.noreply.github.com"
-          for b in staging develop; do
-            git checkout "$b"
-            git merge origin/main --no-edit -m "chore: sync main into $b [skip ci]"
-            git push origin "$b"
-          done
+  #     - name: Mesclar main em staging e develop
+  #       run: |
+  #         set -euo pipefail
+  #         git config user.name  "release-bot"
+  #         git config user.email "release-bot@users.noreply.github.com"
+  #         for b in staging develop; do
+  #           git checkout "$b"
+  #           git merge origin/main --no-edit -m "chore: sync main into $b [skip ci]"
+  #           git push origin "$b"
+  #         done
