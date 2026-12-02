@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Título no formato: tipo: EDGE-1234 descrição
+  # Título no formato: tipo: T64OM-1234 descrição
   # PRs de promoção (develop -> staging -> main) usam merge commit, não passam por aqui.
   pr-title:
     if: ${{ github.head_ref != 'develop' && github.head_ref != 'staging' }}
@@ -27,10 +27,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          subjectPattern: ^EDGE-\d+ .+$
+          subjectPattern: ^T64OM-\d+ .+$
           subjectPatternError: |
-            O título deve ser: tipo: EDGE-1234 descrição
-            Exemplo: feat: EDGE-1234 adicionar tela de histórico
+            O título deve ser: tipo: T64OM-1234 descrição
+            Exemplo: feat: T64OM-1234 adicionar tela de histórico
 
   # Detecta quais serviços foram alterados
   changes:
